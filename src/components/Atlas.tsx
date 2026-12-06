@@ -1,4 +1,5 @@
 import { AtlasPipeline } from "./AtlasPipeline";
+import { SectionRail } from "./SectionRail";
 import { Footer } from "./Footer";
 import { ProofField } from "./ProofField";
 import { TopBar, type NavLink } from "./TopBar";
@@ -93,19 +94,19 @@ const PILOT_CTA: NavLink = { href: PILOT_MAILTO, label: "Scope a pilot" };
 
 const CAPTIONS = [
   {
-    name: "1. Formalize",
+    name: "Formalize",
     text: "Each NIST control becomes a Lean spec, written with your team. Nothing runs until you approve it.",
   },
   {
-    name: "2. Investigate",
+    name: "Investigate",
     text: "The agent browses the system read-only and records facts. The kernel checks every action first.",
   },
   {
-    name: "3. Prove",
+    name: "Prove",
     text: "The kernel checks the facts against the spec and returns pass, fail or needs review.",
   },
   {
-    name: "4. Package",
+    name: "Package",
     text: "Signed verdicts and their evidence, exported as OSCAL Assessment Results.",
   },
 ];
@@ -235,6 +236,7 @@ export function Atlas() {
       <ProofField />
       <div className="topbar-gap" aria-hidden="true" />
       <TopBar links={NAV} cta={PILOT_CTA} />
+      <SectionRail />
 
       <main className="atlas">
         {/* 1 · Hero */}
