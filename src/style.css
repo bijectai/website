@@ -2316,3 +2316,204 @@ button:disabled {
     grid-column: 1 / -1;
   }
 }
+
+/* ============================================================
+   Schematics: the landing page's line drawings
+   Hairline boxes, filled blocks and mono labels, every color a token.
+   ============================================================ */
+.sch {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  margin: 0 0 22px;
+  overflow: visible;
+}
+
+.sch .ln {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.45);
+  stroke-width: 1;
+}
+
+.sch .faint {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-width: 1;
+}
+
+.sch .dash {
+  stroke-dasharray: 3 3;
+}
+
+.sch .ink {
+  fill: var(--ink);
+}
+
+.sch .green {
+  fill: var(--accent);
+}
+
+.sch .red {
+  fill: var(--color-red);
+}
+
+.sch .mono {
+  font-family: var(--mono);
+  font-size: 10px;
+  fill: rgba(255, 255, 255, 0.72);
+}
+
+.sch .on-ink {
+  fill: var(--page);
+}
+
+.sch .green-text {
+  fill: var(--accent);
+}
+
+.sch .red-text {
+  fill: var(--color-red);
+}
+
+/* The dotted numeral and the drawing share a row: numeral left, drawing
+   right, both above the step's title. */
+.dot-steps li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 20px;
+  align-items: end;
+}
+
+.dot-steps li::before,
+.dot-steps .sch {
+  grid-row: 1;
+}
+
+.dot-steps li > h2,
+.dot-steps li > p {
+  grid-column: 1 / -1;
+}
+
+.dot-steps .sch {
+  justify-self: end;
+  max-width: 220px;
+  margin-bottom: 16px;
+}
+
+/* ---- Same action, eight runs ---------------------------------- */
+.consist {
+  margin: clamp(32px, 5vh, 48px) 0 0;
+  padding: 18px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  max-width: 640px;
+}
+
+.consist figcaption {
+  margin: 0 0 14px;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.consist-row {
+  display: grid;
+  grid-template-columns: 7rem auto minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.consist-label,
+.consist-count {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.consist-count {
+  justify-self: end;
+}
+
+.consist-runs {
+  display: flex;
+  gap: 6px;
+}
+
+.consist-runs i {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.consist-runs i.is-deny {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.consist-runs i.is-block {
+  border-color: var(--color-red);
+  background: var(--color-red);
+}
+
+@media (max-width: 560px) {
+  .consist-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .consist-count {
+    justify-self: start;
+  }
+}
+
+/* ---- Dot marks -------------------------------------------------- */
+.dots .dot-on {
+  fill: var(--ink);
+}
+
+.dots .dot-off {
+  fill: rgba(255, 255, 255, 0.08);
+}
+
+.dots-mapsto .dot-on {
+  fill: var(--accent);
+}
+
+.dots-mapsto {
+  display: block;
+  width: clamp(120px, 16vw, 210px);
+  height: auto;
+  justify-self: end;
+}
+
+.landing-about .landing-split {
+  grid-template-columns: 9rem minmax(0, 1fr) auto;
+}
+
+.dots-qed {
+  display: block;
+  width: clamp(40px, 4.5vw, 60px);
+  height: auto;
+  flex: 0 0 auto;
+}
+
+.landing-close-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+@media (max-width: 760px) {
+  .landing-about .landing-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dots-mapsto {
+    justify-self: start;
+    width: 140px;
+  }
+}

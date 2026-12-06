@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 
 import { KIND_LABEL, formatNewsDate, sortedNews } from "../news";
 import { Origins } from "./Origins";
+import { MapstoDots, QedDots, SchemaEnforce, SchemaFormalize, SchemaWrite } from "./Schematics";
 import { WhyNotJudge } from "./WhyNotJudge";
 
 // The landing page's first screen. Left: a filled label and the headline.
@@ -18,14 +19,20 @@ const PAPER_URL = "https://arxiv.org/abs/2604.01483";
 const CONTACT = "dev@bijectai.com";
 
 const STEPS = [
-  { name: "Write it", text: "Policy, regulation, statute. Plain English, as it was written." },
+  {
+    name: "Write it",
+    text: "Policy, regulation, statute. Plain English, as it was written.",
+    Figure: SchemaWrite,
+  },
   {
     name: "Formalize it",
     text: "We translate it to Lean 4 and check the translation, not just the output.",
+    Figure: SchemaFormalize,
   },
   {
     name: "Enforce it",
     text: "A proof kernel checks the work against the spec. Every verdict is signed.",
+    Figure: SchemaEnforce,
   },
 ];
 
@@ -50,6 +57,7 @@ export function Hero() {
         <ol className="dot-steps">
           {STEPS.map((s) => (
             <li key={s.name}>
+              <s.Figure />
               <h2>{s.name}</h2>
               <p>{s.text}</p>
             </li>
@@ -68,6 +76,7 @@ export function Hero() {
             into specs a machine can check, starting with the{" "}
             <a href={PAPER_URL}>research</a> behind them.
           </p>
+          <MapstoDots />
         </div>
         <Origins />
       </section>
@@ -99,7 +108,10 @@ export function Hero() {
       </section>
 
       <section className="landing-close wrap" aria-label="Contact">
-        <p className="landing-close-text">Ambiguity ends here.</p>
+        <div className="landing-close-row">
+          <p className="landing-close-text">Ambiguity ends here.</p>
+          <QedDots />
+        </div>
         <p className="path-links">
           <a href={`mailto:${CONTACT}`}>{CONTACT}</a>
           <a href={PAPER_URL}>read the paper</a>

@@ -1,3 +1,5 @@
+import { Consistency } from "./Schematics";
+
 // The comparison a reader is already making: why not ask another model? A
 // plain table rather than side-by-side cards, then a note on where the kernel
 // sits among other layers, offset right so it reads as the last word.
@@ -38,6 +40,8 @@ export function WhyNotJudge() {
           message can change their answer. The kernel doesn’t take
           instructions. It checks whether the action satisfies the policy.
         </p>
+
+        <Consistency />
 
         <table className="compare">
           <thead>
