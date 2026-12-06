@@ -219,7 +219,9 @@ button:disabled {
      always carried: the set text is ~20.6em wide at this face and tracking,
      and the divisor keeps ~7% clear on either side. Retune it if the
      headline's wording or face changes. */
-  font-size: min(4.5rem, calc(100cqi / 23.5));
+  /* "Proof, not probability." sets ~12em wide; the divisor keeps the
+     line whole with margin either side. */
+  font-size: min(5.5rem, calc(100cqi / 13.5));
   line-height: 1.04;
   letter-spacing: -0.02em;
   white-space: nowrap;
@@ -334,15 +336,15 @@ button:disabled {
      a left-aligned group (see .is-stuck below). */
   justify-content: flex-start;
   gap: 0;
-  border-radius: 16px;
+  border-radius: 2px;
   /* The greyish glass is tied to scroll: --stuck-progress (set in TopBar.tsx)
      runs 0 → 1 as the bar rises from the hero to its locked position, so the
      glass eases in as you scroll instead of snapping on at the lock point.
      Only the glass fades — the links stay fully opaque throughout. */
-  background: rgba(54, 56, 60, calc(0.6 * var(--stuck-progress, 0)));  -webkit-backdrop-filter: blur(calc(14px * var(--stuck-progress, 0))) saturate(160%);
-  backdrop-filter: blur(calc(14px * var(--stuck-progress, 0))) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, calc(0.1 * var(--stuck-progress, 0)));
-  box-shadow: 0 10px 34px rgba(0, 0, 0, calc(0.4 * var(--stuck-progress, 0)));
+  /* Ledger pass: a flat bar in the page colour with one hairline. It still
+     fades in with --stuck-progress, but no blur, tint or drop shadow. */
+  background: rgba(8, 8, 8, calc(0.96 * var(--stuck-progress, 0)));
+  border: 1px solid rgba(255, 255, 255, calc(0.12 * var(--stuck-progress, 0)));
 }
 
 /* logo: prominent, anchors the bar */
@@ -417,7 +419,7 @@ button:disabled {
   background: var(--ink);
   border: 1px solid var(--ink);
   padding: 9px 18px;
-  border-radius: 8px;
+  border-radius: 2px;
   cursor: var(--cursor-press);
   transition: color .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
 }
@@ -426,7 +428,7 @@ button:disabled {
   color: #fff;
   background: var(--accent);
   border-color: var(--accent);
-  box-shadow: 0 0 0 4px rgba(16, 185, 129, .14);
+  box-shadow: none;
 }
 
 /* ============================================================
@@ -537,12 +539,9 @@ button:disabled {
   gap: 4px;
   min-width: 200px;
   padding: 10px;
-  border-radius: 16px;
-  background: rgba(34, 36, 40, 0.82);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  backdrop-filter: blur(16px) saturate(160%);
+  border-radius: 2px;
+  background: var(--page);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
   /* Slide + fade in from just above when opened. */
   transform: translateY(-10px);
   opacity: 0;
@@ -562,7 +561,7 @@ button:disabled {
   color: var(--ink);
   text-decoration: none;
   padding: 13px 14px;
-  border-radius: 10px;
+  border-radius: 2px;
   transition: background 0.16s ease, color 0.16s ease;
 }
 
@@ -583,7 +582,7 @@ button:disabled {
   background: var(--ink);
   border: 1px solid var(--ink);
   padding: 13px 14px;
-  border-radius: 10px;
+  border-radius: 2px;
   cursor: var(--cursor-press);
   transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
 }
@@ -795,17 +794,17 @@ button:disabled {
   border-top: 0;
   font-size: 0.85rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .compare tbody th {
   width: 26%;
   font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .compare tbody td:nth-child(2) {
-  color: rgba(255, 255, 255, 0.58);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .compare tbody td:nth-child(3) {
@@ -858,7 +857,7 @@ button:disabled {
 
   .compare td::before {
     content: attr(data-label) ": ";
-    color: rgba(255, 255, 255, 0.45);
+    color: rgba(255, 255, 255, 0.6);
   }
 
   .compare td + td {
@@ -915,7 +914,7 @@ button:disabled {
 .news-date,
 .news-kind {
   font-size: 0.88rem;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .news-title {
@@ -935,7 +934,7 @@ button:disabled {
 
 .news-out {
   font-size: 0.7em;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .news-summary {
@@ -943,7 +942,7 @@ button:disabled {
   max-width: 62ch;
   font-size: 1rem;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.66);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 /* Phones: date and kind share a line above the title. */
@@ -960,7 +959,7 @@ button:disabled {
 /* ---- A post ---------------------------------------------------- */
 .post-back {
   font-size: 0.95rem;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.6);
   text-decoration: none;
   transition: color 0.18s ease;
 }
@@ -976,7 +975,7 @@ button:disabled {
 .post-meta {
   margin: clamp(28px, 4vh, 40px) 0 12px;
   font-size: 0.88rem;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .post-title {
@@ -990,7 +989,7 @@ button:disabled {
   margin-top: clamp(32px, 5vh, 56px);
   font-size: 1.0625rem;
   line-height: 1.75;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .post-body > * {
@@ -1014,14 +1013,14 @@ button:disabled {
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .post-body figcaption {
   margin-top: 12px;
   font-size: 0.88rem;
   font-style: italic;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .post-body h2 {
@@ -1067,7 +1066,7 @@ button:disabled {
 .post-body blockquote {
   padding-left: 1.2em;
   border-left: 1px solid rgba(255, 255, 255, 0.25);
-  color: rgba(255, 255, 255, 0.66);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .post-body :not(pre) > code {
@@ -1077,8 +1076,8 @@ button:disabled {
 }
 
 .post-body .code {
-  background: rgba(54, 56, 60, 0.35);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--page);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 /* ============================================================
@@ -1131,7 +1130,7 @@ button:disabled {
   margin: 0;
   font-size: clamp(1rem, 1.3vw, 1.12rem);
   line-height: 1.75;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 /* Provenance — where the team comes from. A logo strip that degrades to
@@ -1139,7 +1138,7 @@ button:disabled {
 .about-origins {
   margin-top: clamp(56px, 8vh, 96px);
   padding-top: clamp(28px, 4vh, 44px);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .about-origins-label {
@@ -1148,7 +1147,7 @@ button:disabled {
   font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 /* Split gaps: the full institution names wrap to two lines at --maxw, and a
@@ -1204,12 +1203,12 @@ button:disabled {
   font-weight: 500;
   font-size: clamp(0.82rem, 1.15vw, 0.95rem);
   letter-spacing: -0.005em;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.6);
   transition: color 0.2s;
 }
 
 .about-origins-item:hover .about-origins-name {
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 /* Closing statement */
@@ -1236,7 +1235,7 @@ button:disabled {
   font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 /* Between the single-line desktop row and the stacked phone list, the five
@@ -1423,8 +1422,8 @@ button:disabled {
 
 /* Each role — subtle glass to echo the top bar and the problem cards. */
 .job-card {
-  background: rgba(54, 56, 60, 0.35);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--page);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   padding: clamp(24px, 2.5vw, 36px);
   text-align: left;
 }
@@ -1471,7 +1470,7 @@ button:disabled {
   color: #fff;
   background: var(--accent);
   border-color: var(--accent);
-  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.14);
+  box-shadow: none;
 }
 
 /* Inline pills: field · location · work type. */
@@ -1486,16 +1485,16 @@ button:disabled {
 
 .job-meta-item {
   padding: 4px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .job-abstract {
   margin: clamp(18px, 2.5vh, 24px) 0 0;
   font-size: clamp(1rem, 1.3vw, 1.1rem);
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 /* Expanded details panel, revealed by the "Details" toggle. A faint divider
@@ -1503,7 +1502,7 @@ button:disabled {
 .job-details {
   margin-top: clamp(20px, 3vh, 28px);
   padding-top: clamp(20px, 3vh, 28px);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .job-details .job-field:first-child {
@@ -1520,7 +1519,7 @@ button:disabled {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .job-text {
@@ -1567,7 +1566,7 @@ button:disabled {
   color: #fff;
   background: var(--accent);
   border-color: var(--accent);
-  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.14);
+  box-shadow: none;
 }
 
 .job-apply:active {
@@ -1588,8 +1587,7 @@ button:disabled {
   justify-content: center;
   padding: clamp(16px, 6vh, 80px) 16px;
   overflow-y: auto;
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.72);
 }
 
 .apply-modal {
@@ -1597,9 +1595,8 @@ button:disabled {
   width: 100%;
   max-width: 560px;
   background: #14161a;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   padding: clamp(28px, 4vw, 44px);
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
 }
 
 .apply-close {
@@ -1663,7 +1660,7 @@ button:disabled {
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: rgba(255, 255, 255, 0.66);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .apply-field input,
@@ -1673,7 +1670,7 @@ button:disabled {
   width: 100%;
   color: var(--ink);
   background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   padding: 11px 13px;
   outline: none;
   transition: border-color 0.15s ease, background 0.15s ease;
@@ -1692,7 +1689,7 @@ button:disabled {
 
 .apply-field input[type="file"] {
   padding: 9px 13px;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .apply-field input[type="file"]::file-selector-button {
@@ -1737,7 +1734,7 @@ button:disabled {
   color: #fff;
   background: var(--accent);
   border-color: var(--accent);
-  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.14);
+  box-shadow: none;
 }
 
 .apply-submit:disabled {
@@ -1746,9 +1743,9 @@ button:disabled {
 }
 
 .apply-cancel {
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   background: transparent;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .apply-cancel:hover {
@@ -1769,7 +1766,7 @@ button:disabled {
   margin: 16px 0 0;
   font-size: 1.02rem;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .apply-key {
@@ -1860,7 +1857,7 @@ button:disabled {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   text-decoration: none;
-  color: rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.6);
   transition: color 0.2s;
 }
 
@@ -1874,7 +1871,7 @@ button:disabled {
 .footer {
   position: relative;
   z-index: 1;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .footer-bar {
@@ -1888,7 +1885,7 @@ button:disabled {
   font-family: var(--mono);
   font-size: 12px;
   letter-spacing: 0.02em;
-  color: rgba(255, 255, 255, 0.34);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 @media (max-width: 600px) {

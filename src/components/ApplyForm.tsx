@@ -133,7 +133,7 @@ export function ApplyForm({
               Application received
             </h2>
             <p className="apply-done-text">
-              Thanks for applying — we've got your details and will be in touch.
+              Thanks for applying. We have your details and will be in touch.
             </p>
             {submit.key && (
               <p className="apply-key">

@@ -16,8 +16,8 @@ export function Hero() {
     <div className="hero">
       <div className="wrap hero-copy">
         <h1 className="hero-title">
-          <span className="hero-line">Conquering Ambiguity</span>{" "}
-          <span className="hero-line">in Every Workflow.</span>
+          <span className="hero-line">Proof,</span>{" "}
+          <span className="hero-line">not probability.</span>
         </h1>
         <p className="hero-sub">
           We turn written rules into{" "}

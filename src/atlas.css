@@ -78,7 +78,7 @@
 .as-small {
   margin: 16px 0 0;
   font-size: 0.88rem;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 /* ---- Hero ----------------------------------------------------- */
@@ -124,8 +124,8 @@
   text-decoration: none;
   color: var(--ink);
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
   padding: 14px 22px;
   transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease,
     box-shadow 0.18s ease;
@@ -146,7 +146,7 @@
   color: #fff;
   background: var(--accent);
   border-color: var(--accent);
-  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.14);
+  box-shadow: none;
 }
 
 
@@ -165,8 +165,8 @@
   --kernel: var(--accent);
   margin: clamp(36px, 5vh, 56px) 0 0;
   padding: clamp(20px, 3vw, 36px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
   background: rgba(255, 255, 255, 0.02);
 }
 
@@ -202,8 +202,8 @@
   flex-direction: column;
   gap: 6px;
   padding: 14px 16px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
   background: var(--page);
   opacity: 0.42;
   transition: opacity 0.4s ease, border-color 0.4s ease, background 0.4s ease,
@@ -222,21 +222,21 @@
 .pipe-node.is-active {
   opacity: 1;
   border-color: var(--ink);
-  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.06);
+  box-shadow: none;
   transform: translateY(-2px);
 }
 
 .pipe-node.is-kernel.is-active {
   border-color: var(--kernel);
   background: rgba(16, 185, 129, 0.12);
-  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.14), 0 0 28px rgba(16, 185, 129, 0.18);
+  box-shadow: none;
 }
 
 .pipe-node.is-deny,
 .pipe-node.is-kernel.is-deny {
   border-color: var(--color-red);
   background: rgba(239, 68, 68, 0.1);
-  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.16), 0 0 28px rgba(239, 68, 68, 0.2);
+  box-shadow: none;
   animation: pipe-shake 0.42s ease;
 }
 
@@ -247,13 +247,13 @@
 
 .pipe-node.is-blocked.is-active {
   background: rgba(239, 68, 68, 0.08);
-  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.12);
+  box-shadow: none;
 }
 
 .pipe-num {
   font-family: var(--mono);
   font-size: 0.72rem;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .pipe-name {
@@ -265,7 +265,7 @@
 .pipe-text {
   font-size: 0.82rem;
   line-height: 1.45;
-  color: rgba(255, 255, 255, 0.62);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 /* Arrows between the four stages: a hairline across the column gap. */
@@ -306,7 +306,7 @@
   align-items: center;
   font-family: var(--mono);
   font-size: 0.68rem;
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.6);
   white-space: nowrap;
   transition: color 0.3s ease;
 }
@@ -364,12 +364,12 @@
 
 .pipe-v.is-pulse::before {
   background: var(--kernel);
-  box-shadow: 0 0 10px rgba(16, 185, 129, 0.7);
+  box-shadow: none;
 }
 
 .pipe.is-denying .pipe-v-down.is-pulse::before {
   background: var(--color-red);
-  box-shadow: 0 0 10px rgba(239, 68, 68, 0.7);
+  box-shadow: none;
 }
 
 /* Gate -> blocked: spans the empty column and both gaps. */
@@ -400,13 +400,13 @@
   font-family: var(--mono);
   font-size: 0.68rem;
   white-space: nowrap;
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.6);
   transition: color 0.3s ease;
 }
 
 .pipe-hlink.is-pulse {
   background: var(--color-red);
-  box-shadow: 0 0 10px rgba(239, 68, 68, 0.7);
+  box-shadow: none;
 }
 
 .pipe-hlink.is-pulse span {
@@ -422,10 +422,10 @@
   font-family: var(--mono);
   font-size: 0.76rem;
   line-height: 1.7;
-  color: rgba(255, 255, 255, 0.66);
+  color: rgba(255, 255, 255, 0.72);
   background: rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
 }
 
 .pipe-log li {
@@ -443,7 +443,7 @@
 
 .pipe-log-who {
   flex: 0 0 4.6rem;
-  color: rgba(255, 255, 255, 0.38);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .pipe-log-text {
@@ -472,13 +472,13 @@
   align-items: center;
   gap: 10px;
   font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .pipe-swatch {
   width: 14px;
   height: 14px;
-  border-radius: 4px;
+  border-radius: 2px;
   border: 1px solid rgba(16, 185, 129, 0.6);
   background: rgba(16, 185, 129, 0.12);
 }
@@ -488,10 +488,10 @@
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.6);
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
   padding: 7px 12px;
   transition: color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
 }
@@ -643,7 +643,7 @@
   margin: 6px 0 0;
   font-size: 0.92rem;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.62);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .as-gate-caption {
@@ -651,7 +651,7 @@
   max-width: 72ch;
   font-size: 0.92rem;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.62);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .as-gate-caption strong {
@@ -673,8 +673,8 @@
 
 .as-callout {
   margin-top: clamp(36px, 5vh, 56px);
-  padding-left: clamp(16px, 2vw, 24px);
-  border-left: 2px solid var(--accent);
+  padding-top: clamp(16px, 2vw, 24px);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 /* ---- What you get --------------------------------------------- */
@@ -706,7 +706,7 @@
 .as-verdict figcaption {
   margin-bottom: 10px;
   font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .as-verdict pre {
@@ -716,10 +716,10 @@
   font-family: var(--mono);
   font-size: 0.8rem;
   line-height: 1.7;
-  color: rgba(255, 255, 255, 0.82);
-  background: rgba(54, 56, 60, 0.35);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.72);
+  background: var(--page);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
 }
 
 .as-note {
@@ -734,7 +734,7 @@
   margin-top: clamp(32px, 5vh, 48px);
   padding: clamp(20px, 3vw, 28px);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 12px;
+  border-radius: 2px;
 }
 
 .as-download p {
@@ -757,7 +757,7 @@
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 12px;
+  border-radius: 2px;
   background: #000;
 }
 
@@ -773,7 +773,7 @@
 .as-demo figcaption {
   margin-top: 10px;
   font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 @media (max-width: 860px) {
@@ -824,7 +824,7 @@
   font-size: 0.92rem;
   color: var(--ink);
   border: 1px solid rgba(16, 185, 129, 0.3);
-  border-radius: 8px;
+  border-radius: 2px;
   background: rgba(16, 185, 129, 0.05);
 }
 
@@ -866,7 +866,7 @@
   border-top: 0;
   font-size: 0.82rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .as-coverage tbody th {
@@ -898,7 +898,7 @@
   font-family: var(--mono);
   font-size: 0.72rem;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   color: rgba(255, 255, 255, 0.6);
 }
 
@@ -981,14 +981,14 @@
   margin: 8px 0 0;
   font-size: 0.94rem;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.66);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .as-limits {
   margin-top: clamp(32px, 5vh, 48px);
   padding: clamp(20px, 3vw, 28px);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 12px;
+  border-radius: 2px;
   background: rgba(255, 255, 255, 0.02);
 }
 
@@ -1003,7 +1003,7 @@
   max-width: 80ch;
   font-size: 0.94rem;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.66);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .as-limits strong {
@@ -1051,7 +1051,7 @@
   font-family: var(--mono);
   font-size: 0.8rem;
   line-height: 1.75;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .as-pilot-list dd {
@@ -1069,8 +1069,8 @@
   gap: 16px;
   padding: clamp(22px, 3vw, 32px);
   background: #14161a;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
 }
 
 .as-email-label {
@@ -1085,12 +1085,12 @@
   margin: 0;
   font-size: 0.95rem;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.66);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .as-email-alt {
   font-size: 0.88rem;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 /* Selectable as plain text, for readers whose browser has no mail app. */

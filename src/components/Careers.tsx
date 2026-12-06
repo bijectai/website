@@ -153,7 +153,7 @@ export function Careers() {
 
           {state.status === "ready" && state.jobs.length === 0 && (
             <p className="careers-status">
-              No open roles at the moment — check back soon.
+              No open roles right now. Check back soon.
             </p>
           )}
 
