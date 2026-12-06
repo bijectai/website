@@ -2517,3 +2517,8 @@ button:disabled {
     width: 140px;
   }
 }
+
+/* In-page jumps (/#how, /#about) land below the sticky bar, not under it. */
+.landing [id] {
+  scroll-margin-top: calc(var(--nav-h) + var(--bar-gap) * 2);
+}
