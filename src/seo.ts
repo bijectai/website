@@ -41,7 +41,7 @@ export const PAGES: Record<string, PageSeo> = {
     // what the site is for, for search results and link previews.
     title: "biject",
     description:
-      "We turn written rules into machine-checked specs, then enforce them on every agent action.",
+      "We translate written rules into Lean 4, check the translation, then check the work against it.",
   },
   "/about": {
     name: "About",

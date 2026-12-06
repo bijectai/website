@@ -1,6 +1,5 @@
 import { Suspense, lazy, useEffect } from "react";
 import { About } from "./components/About";
-import { AizawaAttractor } from "./components/AizawaAttractor";
 import { Careers } from "./components/Careers";
 import { Footer } from "./components/Footer";
 import { Hero } from "./components/Hero";
@@ -73,15 +72,13 @@ export default function App() {
 
   return (
     <>
-      {/* Back to front: background type, attractor, headline. */}
+      {/* Back to front: background type, then the page. The nav sits at the
+          top like every other page; the hero shows the product, not an orb. */}
       <ProofField hero />
-      <AizawaAttractor />
-      {/* One screen: the hero fills what the nav bar and footer leave. */}
-      <div className="home">
-        <Hero />
-        <TopBar />
-        <Footer />
-      </div>
+      <div className="topbar-gap" aria-hidden="true" />
+      <TopBar />
+      <Hero />
+      <Footer />
     </>
   );
 }

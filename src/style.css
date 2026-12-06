@@ -1901,3 +1901,281 @@ button:disabled {
     font-size: 11px;
   }
 }
+
+/* ============================================================
+   Landing
+   Koval-style first screen: label + headline on the left, one quiet
+   sentence on the right, then the product itself full width (a NIST rule,
+   its Lean, a verdict). Under the fold: three dotted numerals and the ways
+   out. Content sits above the proof field.
+   ============================================================ */
+.landing {
+  position: relative;
+  z-index: 1;
+  flex: 1 0 auto;
+}
+
+.landing-hero {
+  padding-top: clamp(72px, 13vh, 150px);
+}
+
+.landing-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: end;
+}
+
+/* A filled label: the way an instrument marks a channel. Shared. */
+.tag {
+  display: inline-block;
+  margin: 0 0 18px;
+  padding: 4px 8px 3px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--page);
+  background: var(--ink);
+}
+
+.landing-title {
+  margin: 0;
+  max-width: 14ch;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 6.4vw, 5.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.landing-sub {
+  margin: 0 0 0.5em;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+@media (max-width: 760px) {
+  .landing-head {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* ---- Rule to proof ------------------------------------------- */
+.r2p {
+  margin: clamp(40px, 7vh, 72px) 0 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--page);
+}
+
+.r2p-bar {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  line-height: 30px;
+}
+
+.r2p-chip {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 0 10px;
+  color: var(--page);
+  background: var(--ink);
+}
+
+.r2p-bar-text {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.r2p-row {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 20px;
+  padding: 18px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.r2p-row:last-child {
+  border-bottom: 0;
+}
+
+.r2p-label {
+  padding-top: 0.2em;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Each row types itself in: clipped from the right, unclipped in --n
+   steps after --d. */
+.r2p-body {
+  margin: 0;
+  clip-path: inset(0 100% 0 0);
+  animation: r2p-type 1.2s steps(var(--n, 40), end) var(--d, 0s) forwards;
+}
+
+@keyframes r2p-type {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.r2p-rule {
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.r2p-lean {
+  font-family: var(--mono);
+  font-size: clamp(0.82rem, 1.1vw, 0.95rem);
+  line-height: 1.7;
+  /* Code keeps its lines; a narrow screen scrolls it sideways. */
+  white-space: pre;
+  overflow-x: auto;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.r2p-lean .k {
+  color: var(--accent);
+}
+
+.r2p-verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-family: var(--mono);
+  font-size: clamp(0.82rem, 1.1vw, 0.95rem);
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.r2p-fail {
+  padding: 2px 8px;
+  font-size: 0.78em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--page);
+  background: var(--color-red);
+}
+
+.r2p-sig {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+@media (max-width: 600px) {
+  .r2p-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .r2p-body {
+    clip-path: none;
+    animation: none;
+  }
+}
+
+/* ---- Under the fold ------------------------------------------- */
+.landing-more {
+  padding-block: clamp(72px, 12vh, 140px) clamp(56px, 9vh, 96px);
+}
+
+/* Numbered lines with the number set in dots. Shared. */
+.dot-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 48px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: dot-step;
+}
+
+.dot-steps li {
+  counter-increment: dot-step;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.dot-steps li::before {
+  content: counter(dot-step);
+  display: block;
+  margin: 0 0 16px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(56px, 6vw, 88px);
+  line-height: 0.8;
+  color: transparent;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.8) 1.1px, transparent 1.5px);
+  background-size: 4px 4px;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.dot-steps h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.dot-steps p {
+  margin: 8px 0 0;
+  max-width: 34ch;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+@media (max-width: 760px) {
+  .dot-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Links as path chips: a filled slash, then the name in mono. Shared. */
+.path-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: clamp(40px, 6vh, 64px) 0 0;
+}
+
+.path-links a {
+  display: inline-flex;
+  align-items: stretch;
+  padding-right: 10px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  line-height: 28px;
+  color: var(--ink);
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  transition: border-color 0.18s ease;
+}
+
+.path-links a::before {
+  content: "/";
+  margin-right: 10px;
+  padding: 0 8px;
+  color: var(--page);
+  background: var(--ink);
+}
+
+.path-links a:hover {
+  border-color: var(--ink);
+}
