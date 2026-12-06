@@ -1,5 +1,4 @@
 import { Suspense, lazy, useEffect } from "react";
-import { About } from "./components/About";
 import { Careers } from "./components/Careers";
 import { Footer } from "./components/Footer";
 import { Hero } from "./components/Hero";
@@ -52,8 +51,9 @@ export default function App() {
     const post = findPost(key.slice("/news/".length));
     return post ? <NewsPost item={post} /> : <NotFound />;
   }
+  // About lives on the home page now; old links land on its section.
   if (path === "/about" || path === "/about/") {
-    return <About />;
+    window.history.replaceState(null, "", "/#about");
   }
   if (path === "/careers" || path === "/careers/") {
     return <Careers />;
@@ -66,7 +66,7 @@ export default function App() {
       </Suspense>
     );
   }
-  if (path !== "/") {
+  if (path !== "/" && routeKey(path) !== "/about") {
     return <NotFound />;
   }
 

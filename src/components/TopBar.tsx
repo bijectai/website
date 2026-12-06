@@ -14,8 +14,9 @@ import { useEffect, useRef, useState } from "react";
 export type NavLink = { href: string; label: string };
 
 const LINKS: NavLink[] = [
+  { href: "/#how", label: "How it works" },
+  { href: "/#about", label: "About" },
   { href: "/news", label: "News" },
-  { href: "/about", label: "About" },
   { href: "/careers", label: "Careers" },
 ];
 

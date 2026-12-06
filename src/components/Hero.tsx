@@ -1,12 +1,18 @@
 import type { CSSProperties } from "react";
 
+import { KIND_LABEL, formatNewsDate, sortedNews } from "../news";
+import { Origins } from "./Origins";
+import { WhyNotJudge } from "./WhyNotJudge";
+
 // The landing page's first screen. Left: a filled label and the headline.
 // Right: one quiet sentence. Under both, full width: one real rule becoming
 // a proof (RuleToProof), which plays once on load. Behind everything, the
 // ProofField; nothing else moves.
 //
-// Under the fold: three numbered lines and the ways out (paper, about,
-// contact). Short on purpose; the long version is the Locus page.
+// Then one scroll, each section in a different form so it reads as edited,
+// not templated: numbered steps, a comparison table, a paragraph over a row
+// of marks, dated rows, a closing line. About and the latest news live here;
+// /about jumps to #about, and /news stays as the full archive.
 
 const PAPER_URL = "https://arxiv.org/abs/2604.01483";
 const CONTACT = "dev@bijectai.com";
@@ -40,7 +46,7 @@ export function Hero() {
         <RuleToProof />
       </section>
 
-      <section className="landing-more wrap" aria-label="How it works">
+      <section className="landing-more wrap" id="how" aria-label="How it works">
         <ol className="dot-steps">
           {STEPS.map((s) => (
             <li key={s.name}>
@@ -49,10 +55,56 @@ export function Hero() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <WhyNotJudge />
+
+      <section className="landing-about wrap" id="about" aria-labelledby="about-title">
+        <div className="landing-split">
+          <p className="tag" id="about-title">About</p>
+          <p className="landing-about-text">
+            Biject is founded on a simple primitive: if you can't prove it, you
+            can't trust it. We build the tools that turn rules people wrote
+            into specs a machine can check, starting with the{" "}
+            <a href={PAPER_URL}>research</a> behind them.
+          </p>
+        </div>
+        <Origins />
+      </section>
+
+      <section className="landing-news wrap" id="news" aria-labelledby="news-title">
+        <div className="landing-split">
+          <p className="tag" id="news-title">Latest</p>
+          <ol className="landing-news-list">
+            {sortedNews()
+              .slice(0, 3)
+              .map((item) => {
+                const external = Boolean(item.href);
+                return (
+                  <li key={item.slug}>
+                    <span className="landing-news-date">{formatNewsDate(item.date)}</span>
+                    <span className="landing-news-kind">{KIND_LABEL[item.kind]}</span>
+                    <a
+                      href={item.href ?? `/news/${item.slug}`}
+                      {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+                    >
+                      {item.title}
+                      {external && <span aria-hidden="true"> ↗</span>}
+                    </a>
+                  </li>
+                );
+              })}
+          </ol>
+        </div>
+      </section>
+
+      <section className="landing-close wrap" aria-label="Contact">
+        <p className="landing-close-text">Ambiguity ends here.</p>
         <p className="path-links">
-          <a href={PAPER_URL}>read the paper</a>
-          <a href="/about">about</a>
           <a href={`mailto:${CONTACT}`}>{CONTACT}</a>
+          <a href={PAPER_URL}>read the paper</a>
+          <a href="/news">all news</a>
+          <a href="/careers">careers</a>
         </p>
       </section>
     </main>
